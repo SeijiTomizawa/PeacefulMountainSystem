@@ -6,6 +6,31 @@ import HeroCarousel from "../components/HeroCarousel.astro";
 
 const dojos = [
   {
+    id: "DOJO_00",
+    logo: "/images/dojos/shinzentai-dojo.jpg", // Instagram のプロフィール画像
+    logoRound: true, // 丸く切り抜いて表示
+    name: "泰山流護身術　真然泰道場",
+    name_en: "Taizan-ryu Goshin-jutsu Shinzentai Dojo",
+    master: "皆伝師範　クリス（Chis Piatkowski）",
+    master_en: "Kaiden Shihan Chis Piatkowski",
+    location: "吉祥寺・荻窪の公民館",
+    location_en: "Community centers in Kichijoji & Ogikubo, Tokyo",
+    email: "",
+    discribe: `稽古日は不定期で、月曜日の夜です。都度お知らせします。
+
+八光流柔術を基礎に、泰山流逮捕術・義経流柔術を練習します。
+空手の基礎で打撃からの防御、日本剣術と中国拳法のエッセンスを動きに取り入れたオリジナリティ高い道場です。
+
+稽古の前に念入りに柔軟体操をしますので、健康のためだけの参加も大歓迎です。
+武道の経験がない方も大歓迎です。一緒に稽古しましょう！`,
+    discribe_en: `Classes are held on Monday evenings on an irregular schedule. Dates are announced each time.
+
+Building on Hakko-ryu Jujutsu as our foundation, we practice Taizan-ryu Taiho-jutsu and Yoshitsune-ryu Jujutsu. Defense against strikes based on karate fundamentals, along with the essence of Japanese swordsmanship and Chinese kenpo woven into our movements, makes this a highly original dojo.
+
+We do thorough stretching before every session, so you are very welcome to join just for your health. No martial arts experience is needed. Let's train together!`,
+    link: "https://www.instagram.com/taizanryu.tokyo/",
+  },
+  {
     id: "DOJO_01",
     logo: images.logoImage, // TODO: コウジン道場のロゴ画像URLに差し替え
     name: "泰山流柔術 東海岸本部 コウジン道場",
@@ -87,35 +112,48 @@ const dojos = [
       <div class="grid">
         {dojos.map((dojo) => (
           <div class="card">
-            <div class="card-logo">
-              <img
-                src={dojo.logo}
-                alt={dojo.name}
-              />
-            </div>
+            {dojo.link.startsWith('http') ? (
+              <a href={dojo.link} target="_blank" rel="noopener noreferrer" class="card-logo">
+                <img src={dojo.logo} alt={dojo.name} class:list={{ round: dojo.logoRound }} />
+              </a>
+            ) : (
+              <div class="card-logo">
+                <img src={dojo.logo} alt={dojo.name} class:list={{ round: dojo.logoRound }} />
+              </div>
+            )}
             <div class="card-body surface-light">
               <h3 class="card-name">
                 <span class="ja">{dojo.name}</span>
                 <span class="en">{dojo.name_en}</span>
               </h3>
-              <p class="card-master">
-                <span class="ja">{dojo.master}</span>
-                <span class="en">{dojo.master_en}</span>
-              </p>
-              <p class="card-location">
-                <span class="ja">{dojo.location}</span>
-                <span class="en">{dojo.location_en}</span>
-              </p>
+              {dojo.master && (
+                <p class="card-master">
+                  <span class="ja">{dojo.master}</span>
+                  <span class="en">{dojo.master_en}</span>
+                </p>
+              )}
+              {dojo.location && (
+                <p class="card-location">
+                  <span class="ja">{dojo.location}</span>
+                  <span class="en">{dojo.location_en}</span>
+                </p>
+              )}
               {dojo.email && (
                 <a href={`mailto:${dojo.email}`} class="card-email">{dojo.email}</a>
               )}
-              <p class="card-description">
-                <span class="ja">{dojo.discribe}</span>
-                <span class="en">{dojo.discribe_en}</span>
-              </p>
+              {dojo.discribe && (
+                <p class="card-description">
+                  <span class="ja">{dojo.discribe}</span>
+                  <span class="en">{dojo.discribe_en}</span>
+                </p>
+              )}
               {dojo.link.startsWith('http') ? (
                 <a href={dojo.link} target="_blank" rel="noopener noreferrer" class="btn">
-                  <span class="ja">ウェブページに行く</span><span class="en">Visit Page</span>
+                  {dojo.link.includes('instagram.com') ? (
+                    <><span class="ja">Instagramを見る</span><span class="en">View Instagram</span></>
+                  ) : (
+                    <><span class="ja">ウェブページに行く</span><span class="en">Visit Page</span></>
+                  )}
                 </a>
               ) : (
                 <p class="card-under-construction">
@@ -282,6 +320,11 @@ const dojos = [
     transition: opacity 0.3s ease, transform 0.3s ease;
   }
 
+  .card-logo img.round {
+    max-width: 180px;
+    border-radius: 50%;
+  }
+
   .card:hover .card-logo img {
     opacity: 1;
     transform: scale(1.04);
@@ -337,6 +380,7 @@ const dojos = [
   }
 
   .card-description {
+    white-space: pre-line; /* 文中の改行・空行をそのまま表示 */
     font-size: 0.9rem;
     line-height: 2;
     color: var(--text-secondary);
