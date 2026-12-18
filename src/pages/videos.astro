@@ -1,0 +1,313 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatWebinarDate, getR2PosterUrl, getR2VideoUrl, getSortedWebinars } from "../components/blocks/videos";
+import { selfDefenseHeroBgs } from "../components/blocks/images";
+
+const webinars = getSortedWebinars();
+---
+
+<Base
+  title="動画・ウェビナー"
+  description="泰山流護身術・逮捕術がこれまでに開催したウェビナーの動画。宗家による技術解説や講義をいつでもご覧いただけます。"
+>
+
+  <!-- ヒーロー -->
+  <section class="wv-hero">
+    <img
+      src={selfDefenseHeroBgs[0]}
+      alt="八王子本部道場"
+      class="wv-hero-bg"
+      fetchpriority="high"
+    />
+    <div class="wv-hero-overlay"></div>
+    <div class="wv-hero-content">
+      <p class="wv-eyebrow">Taizan-ryu</p>
+      <h1 class="wv-hero-title">
+        <span class="ja">動画・ウェビナー</span><span class="en">Videos & Webinars</span>
+      </h1>
+      <p class="wv-hero-sub"><span class="ja">これまでに開催したウェビナーの記録</span><span class="en">Recordings of our past webinars</span></p>
+    </div>
+  </section>
+
+  <!-- リード文 -->
+  <section class="wv-lead">
+    <div class="wv-lead-content reveal">
+      <h2><span class="ja">ウェビナーアーカイブ</span><span class="en">Webinar Archive</span></h2>
+      <p class="ja">
+        泰山流がオンラインで開催したウェビナーの動画をご紹介します。
+        宗家による技術解説や講義を、いつでも好きな時間にご覧いただけます。
+      </p>
+      <p class="en">
+        Recordings of the webinars Taizan-ryu has held online.
+        Watch technique explanations and lectures by the Soke anytime you like.
+      </p>
+    </div>
+  </section>
+
+  <!-- 動画一覧 -->
+  <section class="wv-videos surface-light">
+    <div class="wv-grid-wrap">
+      {webinars.length === 0 ? (
+        <p class="wv-empty"><span class="ja">準備中です。公開まで今しばらくお待ちください。</span><span class="en">Coming soon.</span></p>
+      ) : (
+        <div class="wv-grid">
+          {webinars.map((v) => {
+            const date = formatWebinarDate(v.date);
+            return (
+              <article class="wv-item reveal" id={`webinar-${v.id}`}>
+                <div class="wv-video-wrap">
+                  <video
+                    data-src={getR2VideoUrl("webinars", v.r2File!)}
+                    poster={getR2PosterUrl("webinars", v.r2File!)}
+                    title={v.titleJP}
+                    controls
+                    preload="none"
+                    playsinline
+                  ></video>
+                </div>
+                <div class="wv-meta">
+                  {date && (
+                    <p class="wv-date">
+                      <span class="ja">{date.ja}</span><span class="en">{date.en}</span>
+                    </p>
+                  )}
+                  <h3 class="wv-title">
+                    <span class="ja">{v.titleJP}</span><span class="en">{v.titleEN || v.titleJP}</span>
+                  </h3>
+                  {v.descriptionJP && (
+                    <p class="wv-desc">
+                      <span class="ja">{v.descriptionJP}</span><span class="en">{v.descriptionEN || v.descriptionJP}</span>
+                    </p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  </section>
+
+</Base>
+
+<script>
+  // 画面に近づいた動画だけ読み込み、離れたら解放する（testimonials と同じ方式）
+  const timers = new Map<Element, ReturnType<typeof setTimeout>>();
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement;
+        const shouldLoad = entry.isIntersecting;
+
+        const existing = timers.get(video);
+        if (existing) clearTimeout(existing);
+
+        timers.set(
+          video,
+          setTimeout(() => {
+            timers.delete(video);
+            if (shouldLoad) {
+              if (video.dataset.src && !video.src) {
+                video.src = video.dataset.src;
+                video.load();
+              }
+            } else {
+              video.pause();
+              video.removeAttribute("src");
+              video.load();
+            }
+          }, 300)
+        );
+      });
+    },
+    { rootMargin: "300px 0px" }
+  );
+
+  document.querySelectorAll<HTMLVideoElement>("video[data-src]").forEach((el) => {
+    observer.observe(el);
+  });
+</script>
+
+<style>
+  /* ===== ヒーロー ===== */
+  .wv-hero {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .wv-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .wv-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(30, 20, 10, 0.75) 100%
+    );
+  }
+
+  .wv-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+  }
+
+  .wv-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: wvFadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .wv-hero-title {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: 6px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: wvFadeUp 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s forwards;
+  }
+
+  .wv-hero-sub {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.6);
+    opacity: 0;
+    animation: wvFadeUp 0.8s ease 0.7s forwards;
+  }
+
+  @keyframes wvFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== リード文 ===== */
+  .wv-lead {
+    padding: 80px 40px;
+    background-color: var(--bg-color);
+  }
+
+  .wv-lead-content {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .wv-lead-content h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+  }
+
+  .wv-lead-content p {
+    font-size: 0.9rem;
+    line-height: 2;
+    color: var(--text-secondary);
+  }
+
+  /* ===== 動画一覧 ===== */
+  .wv-videos {
+    padding: 80px 0 100px;
+  }
+
+  .wv-grid-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .wv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 32px;
+  }
+
+  .wv-item {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    scroll-margin-top: calc(var(--header-height) + 24px);
+  }
+
+  .wv-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #0a0705;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .wv-video-wrap video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #0a0705;
+  }
+
+  .wv-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .wv-date {
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+  }
+
+  .wv-title {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 1.5;
+  }
+
+  .wv-desc {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .wv-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    padding: 40px 0;
+  }
+
+  /* ===== レスポンシブ ===== */
+  @media (max-width: 900px) {
+    .wv-lead { padding: 60px 20px; }
+    .wv-videos { padding: 60px 0; }
+    .wv-grid-wrap { padding: 0 16px; }
+    .wv-grid { grid-template-columns: 1fr; gap: 40px; }
+    .wv-hero-title { letter-spacing: 4px; }
+  }
+</style>

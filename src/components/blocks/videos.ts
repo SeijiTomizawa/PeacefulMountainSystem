@@ -11,6 +11,7 @@ export interface VideoData {
   descriptionJP: string;
   descriptionEN: string;
   order?: number; // 表示順序（オプション、小さい数字が先に表示される）
+  date?: string; // 開催日（例: '2026-12-01'）。ウェビナーで使用。新しい日付が先に表示される
   r2File?: string; // R2ストレージ上のファイル名（testimonials/ 配下）。指定時はR2から配信する
 }
 
@@ -431,3 +432,36 @@ export const shiatsuTestimonialsData: VideoData[] = [
     order: 1,
   },
 ];
+
+/**
+ * 動画・ウェビナー（R2 の webinars/ 配下）
+ *
+ * 追加方法：
+ * 1. 動画を R2 の webinars/ フォルダに、サムネイルを posters/webinars/<ファイル名>.jpg にアップロード
+ * 2. 下の配列に追記（date が新しいものほど上に表示。トップページには新しい3本が出る）
+ *
+ * 例：
+ * {
+ *   id: 301,
+ *   titleJP: '泰山流ウェビナー 第1回',
+ *   titleEN: 'Taizan-ryu Webinar #1',
+ *   descriptionJP: '護身術の基本について',
+ *   descriptionEN: 'Fundamentals of self-defense',
+ *   r2File: 'TAIZAN_WEBINAR_001.mp4',
+ *   date: '2026-12-01',
+ * },
+ */
+export const webinarsData: VideoData[] = [];
+
+/** 開催日の新しい順に並べたウェビナー一覧 */
+export function getSortedWebinars(): VideoData[] {
+  return [...webinarsData].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || b.id - a.id);
+}
+
+/** '2026-12-01' → 日本語・英語の表示用日付 */
+export function formatWebinarDate(date?: string): { ja: string; en: string } | null {
+  if (!date) return null;
+  const [y, m, d] = date.split('-').map(Number);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return { ja: `${y}年${m}月${d}日`, en: `${months[m - 1]} ${d}, ${y}` };
+}
