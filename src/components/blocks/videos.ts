@@ -13,6 +13,7 @@ export interface VideoData {
   order?: number; // 表示順序（オプション、小さい数字が先に表示される）
   date?: string; // 開催日（例: '2026-12-01'）。ウェビナーで使用。新しい日付が先に表示される
   r2File?: string; // R2ストレージ上のファイル名（testimonials/ 配下）。指定時はR2から配信する
+  posterUrl?: string; // サムネイル画像のURL（指定時は R2 の posters/ より優先）
 }
 
 // R2の公開ベースURL（配信課金なし。src/components/blocks/images.ts と同じバケット）
@@ -434,10 +435,11 @@ export const shiatsuTestimonialsData: VideoData[] = [
 ];
 
 /**
- * 動画・ウェビナー（R2 の webinars/ 配下）
+ * 動画・ウェビナー（R2 の videos/ 配下）
  *
  * 追加方法：
- * 1. 動画を R2 の webinars/ フォルダに、サムネイルを posters/webinars/<ファイル名>.jpg にアップロード
+ * 1. 動画を R2 の videos/ フォルダにアップロード。サムネイルは posters/videos/<ファイル名>.jpg に置くか、
+ *    public/images/webinars/ に置いて posterUrl で指定
  * 2. 下の配列に追記（date が新しいものほど上に表示。トップページには新しい3本が出る）
  *
  * 例：
@@ -451,7 +453,17 @@ export const shiatsuTestimonialsData: VideoData[] = [
  *   date: '2026-12-01',
  * },
  */
-export const webinarsData: VideoData[] = [];
+export const webinarsData: VideoData[] = [
+  {
+    id: 301,
+    titleJP: 'ミラー宗家 ウェビナー 2026',
+    titleEN: 'Soke Miller Webinar 2026',
+    descriptionJP: '',
+    descriptionEN: '',
+    r2File: 'SokeMillerWebinar_2026.mp4',
+    posterUrl: '/images/webinars/SokeMillerWebinar_2026.jpg',
+  },
+];
 
 /** 開催日の新しい順に並べたウェビナー一覧 */
 export function getSortedWebinars(): VideoData[] {

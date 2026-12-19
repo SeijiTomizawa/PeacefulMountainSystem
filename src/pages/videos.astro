@@ -57,8 +57,8 @@ const webinars = getSortedWebinars();
               <article class="wv-item reveal" id={`webinar-${v.id}`}>
                 <div class="wv-video-wrap">
                   <video
-                    data-src={getR2VideoUrl("webinars", v.r2File!)}
-                    poster={getR2PosterUrl("webinars", v.r2File!)}
+                    data-src={getR2VideoUrl("videos", v.r2File!)}
+                    poster={v.posterUrl ?? getR2PosterUrl("videos", v.r2File!)}
                     title={v.titleJP}
                     controls
                     preload="none"
@@ -248,6 +248,14 @@ const webinars = getSortedWebinars();
     flex-direction: column;
     gap: 18px;
     scroll-margin-top: calc(var(--header-height) + 24px);
+  }
+
+  /* 1本だけのときは中央に大きく表示 */
+  .wv-item:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 900px;
   }
 
   .wv-video-wrap {

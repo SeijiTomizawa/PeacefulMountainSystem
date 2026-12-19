@@ -11,8 +11,8 @@ import { getR2PosterUrl, getSortedWebinars } from "../components/blocks/videos";
 
 // 最新ウェビナーのサムネイル。まだ登録がなければ道場の写真を使う
 const latestWebinar = getSortedWebinars()[0];
-const webinarThumb = latestWebinar?.r2File
-  ? getR2PosterUrl("webinars", latestWebinar.r2File)
+const webinarThumb = latestWebinar
+  ? latestWebinar.posterUrl ?? getR2PosterUrl("videos", latestWebinar.r2File!)
   : thumbnailImages[4];
 ---
 
