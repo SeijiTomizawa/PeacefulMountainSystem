@@ -1,4 +1,4 @@
-import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -9,7 +9,8 @@ export default defineConfig({
 		responsiveStyles: true,
 	},
 	integrations: [
-		react(),
+		// sitemap-index.xml を自動生成（404 ページは除外）
+		sitemap({ filter: (page) => !page.includes("/404") }),
 	],
 	devToolbar: { enabled: false },
 	vite: {

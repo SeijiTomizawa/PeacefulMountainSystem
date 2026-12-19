@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://peacefulmountainsystem.com/sitemap.xml
+Sitemap: https://peacefulmountainsystem.com/sitemap-index.xml
