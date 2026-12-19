@@ -162,7 +162,8 @@ export const martialArtsTechniquesData: VideoData[] = [
     titleEN: 'Basic of Bujutsu',
     descriptionJP: '武術解説',
     descriptionEN: 'techniques',
-    r2File: 'TAIZAN_ENBU_01.VOB',
+    r2File: 'TAIZAN_KIHON_01.mp4',
+    posterUrl: '/images/videos/TAIZAN_KIHON_01.jpg',
   },
   {
     id: 204,

@@ -129,7 +129,7 @@ import HeroCarousel from "../components/HeroCarousel.astro";
             <div class="sd-video-wrap">
               <video
                 src={getR2VideoUrl("videos", v.r2File!)}
-                poster={getR2PosterUrl("videos", v.r2File!)}
+                poster={v.posterUrl ?? getR2PosterUrl("videos", v.r2File!)}
                 title={v.titleJP}
                 controls
                 preload="none"
