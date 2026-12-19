@@ -485,8 +485,8 @@ export function formatWebinarDate(date?: string): { ja: string; en: string } | n
 export const lecturesData: VideoData[] = [
   {
     id: 401,
-    titleJP: 'ミラー宗家 レクチャー',
-    titleEN: 'Lecture by Soke Miller',
+    titleJP: 'ミラー宗家と永田皆伝師範のWEBレクチャー',
+    titleEN: 'Web Lecture by Soke Miller and Kaiden Shihan Nagata',
     descriptionJP: '',
     descriptionEN: '',
     r2File: 'TAIZAN_KEIKO_13.mp4',
