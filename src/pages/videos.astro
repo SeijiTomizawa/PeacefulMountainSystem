@@ -1,9 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
-import { formatWebinarDate, getR2PosterUrl, getR2VideoUrl, getSortedWebinars } from "../components/blocks/videos";
+import { formatWebinarDate, getR2PosterUrl, getR2VideoUrl, getSortedWebinars, lecturesData } from "../components/blocks/videos";
 import { selfDefenseHeroBgs } from "../components/blocks/images";
 
-const webinars = getSortedWebinars();
+// ウェビナー → レクチャー動画の順にブロックを並べる
+const blocks = [
+  { key: "webinar", items: getSortedWebinars(), surface: "surface-light", heading: null },
+  {
+    key: "lecture",
+    items: lecturesData,
+    surface: "wv-videos--dark",
+    heading: {
+      ja: "レクチャー動画",
+      en: "Lectures",
+      leadJa: "宗家による講義や技術解説の動画です。",
+      leadEn: "Lectures and technique explanations by the Soke.",
+    },
+  },
+];
 ---
 
 <Base
@@ -44,49 +58,57 @@ const webinars = getSortedWebinars();
     </div>
   </section>
 
-  <!-- 動画一覧 -->
-  <section class="wv-videos surface-light">
-    <div class="wv-grid-wrap">
-      {webinars.length === 0 ? (
-        <p class="wv-empty"><span class="ja">準備中です。公開まで今しばらくお待ちください。</span><span class="en">Coming soon.</span></p>
-      ) : (
-        <div class="wv-grid">
-          {webinars.map((v) => {
-            const date = formatWebinarDate(v.date);
-            return (
-              <article class="wv-item reveal" id={`webinar-${v.id}`}>
-                <div class="wv-video-wrap">
-                  <video
-                    data-src={getR2VideoUrl("videos", v.r2File!)}
-                    poster={v.posterUrl ?? getR2PosterUrl("videos", v.r2File!)}
-                    title={v.titleJP}
-                    controls
-                    preload="none"
-                    playsinline
-                  ></video>
-                </div>
-                <div class="wv-meta">
-                  {date && (
-                    <p class="wv-date">
-                      <span class="ja">{date.ja}</span><span class="en">{date.en}</span>
-                    </p>
-                  )}
-                  <h3 class="wv-title">
-                    <span class="ja">{v.titleJP}</span><span class="en">{v.titleEN || v.titleJP}</span>
-                  </h3>
-                  {v.descriptionJP && (
-                    <p class="wv-desc">
-                      <span class="ja">{v.descriptionJP}</span><span class="en">{v.descriptionEN || v.descriptionJP}</span>
-                    </p>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  </section>
+  <!-- 動画一覧（ウェビナー・レクチャー） -->
+  {blocks.map((block) => (
+    <section class={`wv-videos ${block.surface}`} id={`${block.key}s`}>
+      <div class="wv-grid-wrap">
+        {block.heading && (
+          <div class="wv-block-header reveal">
+            <h2><span class="ja">{block.heading.ja}</span><span class="en">{block.heading.en}</span></h2>
+            <p><span class="ja">{block.heading.leadJa}</span><span class="en">{block.heading.leadEn}</span></p>
+          </div>
+        )}
+        {block.items.length === 0 ? (
+          <p class="wv-empty"><span class="ja">準備中です。公開まで今しばらくお待ちください。</span><span class="en">Coming soon.</span></p>
+        ) : (
+          <div class="wv-grid">
+            {block.items.map((v) => {
+              const date = formatWebinarDate(v.date);
+              return (
+                <article class="wv-item reveal" id={`${block.key}-${v.id}`}>
+                  <div class="wv-video-wrap">
+                    <video
+                      data-src={getR2VideoUrl("videos", v.r2File!)}
+                      poster={v.posterUrl ?? getR2PosterUrl("videos", v.r2File!)}
+                      title={v.titleJP}
+                      controls
+                      preload="none"
+                      playsinline
+                    ></video>
+                  </div>
+                  <div class="wv-meta">
+                    {date && (
+                      <p class="wv-date">
+                        <span class="ja">{date.ja}</span><span class="en">{date.en}</span>
+                      </p>
+                    )}
+                    <h3 class="wv-title">
+                      <span class="ja">{v.titleJP}</span><span class="en">{v.titleEN || v.titleJP}</span>
+                    </h3>
+                    {v.descriptionJP && (
+                      <p class="wv-desc">
+                        <span class="ja">{v.descriptionJP}</span><span class="en">{v.descriptionEN || v.descriptionJP}</span>
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
 
 </Base>
 
@@ -229,6 +251,30 @@ const webinars = getSortedWebinars();
   /* ===== 動画一覧 ===== */
   .wv-videos {
     padding: 80px 0 100px;
+  }
+
+  /* レクチャー動画ブロック（えんじ色の背景） */
+  .wv-videos--dark {
+    background-color: var(--bg-color);
+  }
+
+  .wv-block-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+  }
+
+  .wv-block-header h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .wv-block-header p {
+    font-size: 0.9rem;
+    line-height: 2;
+    color: var(--text-secondary);
   }
 
   .wv-grid-wrap {

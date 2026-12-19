@@ -477,3 +477,19 @@ export function formatWebinarDate(date?: string): { ja: string; en: string } | n
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   return { ja: `${y}年${m}月${d}日`, en: `${months[m - 1]} ${d}, ${y}` };
 }
+
+/**
+ * レクチャー動画（動画・ウェビナーページのウェビナーの下に表示。R2 の videos/ 配下）
+ * 並び順は配列の順番どおり
+ */
+export const lecturesData: VideoData[] = [
+  {
+    id: 401,
+    titleJP: 'ミラー宗家 レクチャー',
+    titleEN: 'Lecture by Soke Miller',
+    descriptionJP: '',
+    descriptionEN: '',
+    r2File: 'TAIZAN_KEIKO_13.mp4',
+    posterUrl: '/images/webinars/TAIZAN_KEIKO_13.jpg',
+  },
+];
