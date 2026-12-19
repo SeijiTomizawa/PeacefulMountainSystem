@@ -17,7 +17,7 @@ export interface VideoData {
 }
 
 // R2の公開ベースURL（配信課金なし。src/components/blocks/images.ts と同じバケット）
-export const R2_MEDIA_BASE_URL = "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev";
+export const R2_MEDIA_BASE_URL = "https://media.peacefulmountainsystem.com";
 
 /**
  * R2に保存された動画のURLを生成

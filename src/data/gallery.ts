@@ -9,13 +9,13 @@ export interface GalleryPhoto {
 }
 
 export const gallery: GalleryPhoto[] = [
-  { id: "gallery-01", slug: "gallery-01", data: { image: "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev/dojo/DOJO_04.webp",              caption: "道場稽古の様子",           order: 1 } },
-  { id: "gallery-02", slug: "gallery-02", data: { image: "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev/dojo/DOJO_05.webp",              caption: "道場稽古の様子",           order: 2 } },
-  { id: "gallery-03", slug: "gallery-03", data: { image: "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev/dojo/DOJO_07.webp",              caption: "道場稽古の様子",           order: 3 } },
-  { id: "gallery-04", slug: "gallery-04", data: { image: "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev/dojo/DOJO_08.webp",              caption: "道場稽古の様子",           order: 4 } },
-  { id: "gallery-05", slug: "gallery-05", data: { image: "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev/shiatsu/SHIATSU_DO_02.webp",    caption: "指圧道の稽古",             order: 5 } },
-  { id: "gallery-06", slug: "gallery-06", data: { image: "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev/biography/SOKE_JOE_MILLER.webp", caption: "宗家ジョー・ミラー師範",  order: 6 } },
-  { id: "gallery-07", slug: "gallery-07", data: { image: "https://pub-488a24026ed4411b8d591260b603cdd1.r2.dev/parts/big-photo0000-6654.jpg",   caption: "道場行事の様子",           order: 7 } },
+  { id: "gallery-01", slug: "gallery-01", data: { image: "https://media.peacefulmountainsystem.com/dojo/DOJO_04.webp",              caption: "道場稽古の様子",           order: 1 } },
+  { id: "gallery-02", slug: "gallery-02", data: { image: "https://media.peacefulmountainsystem.com/dojo/DOJO_05.webp",              caption: "道場稽古の様子",           order: 2 } },
+  { id: "gallery-03", slug: "gallery-03", data: { image: "https://media.peacefulmountainsystem.com/dojo/DOJO_07.webp",              caption: "道場稽古の様子",           order: 3 } },
+  { id: "gallery-04", slug: "gallery-04", data: { image: "https://media.peacefulmountainsystem.com/dojo/DOJO_08.webp",              caption: "道場稽古の様子",           order: 4 } },
+  { id: "gallery-05", slug: "gallery-05", data: { image: "https://media.peacefulmountainsystem.com/shiatsu/SHIATSU_DO_02.webp",    caption: "指圧道の稽古",             order: 5 } },
+  { id: "gallery-06", slug: "gallery-06", data: { image: "https://media.peacefulmountainsystem.com/biography/SOKE_JOE_MILLER.webp", caption: "宗家ジョー・ミラー師範",  order: 6 } },
+  { id: "gallery-07", slug: "gallery-07", data: { image: "https://media.peacefulmountainsystem.com/parts/big-photo0000-6654.jpg",   caption: "道場行事の様子",           order: 7 } },
 ];
 
 export interface Certificate {
