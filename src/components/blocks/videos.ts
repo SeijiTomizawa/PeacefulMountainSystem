@@ -157,22 +157,6 @@ export const videosData: VideoData[] = [
  */
 export const martialArtsTechniquesData: VideoData[] = [
   {
-    id: 201,
-    titleJP: '武術について',
-    titleEN: 'Basic Stance',
-    descriptionJP: '泰山流護身術の基本姿勢と構え方',
-    descriptionEN: 'Basic posture and stance in TaizanRyu Self-Defense',
-    r2File: 'TAIZAN_VIDEO_01.mp4',
-  },
-  {
-    id: 202,
-    titleJP: '海外武術番組に出演',
-    titleEN: 'Appearing on an overseas martial arts program',
-    descriptionJP: '武術解説',
-    descriptionEN: 'Techniques',
-    r2File: 'EL_CAMINO_DEL_DRAGON.mp4',
-  },
-  {
     id: 203,
     titleJP: '武術の基本',
     titleEN: 'Basic of Bujutsu',
@@ -491,5 +475,22 @@ export const lecturesData: VideoData[] = [
     descriptionEN: '',
     r2File: 'TAIZAN_KEIKO_13.mp4',
     posterUrl: '/images/webinars/TAIZAN_KEIKO_13.jpg',
+  },
+  // 護身術ページから移動
+  {
+    id: 201,
+    titleJP: '武術について',
+    titleEN: 'Basic Stance',
+    descriptionJP: '泰山流護身術の基本姿勢と構え方',
+    descriptionEN: 'Basic posture and stance in TaizanRyu Self-Defense',
+    r2File: 'TAIZAN_VIDEO_01.mp4',
+  },
+  {
+    id: 202,
+    titleJP: '海外武術番組に出演',
+    titleEN: 'Appearing on an overseas martial arts program',
+    descriptionJP: '武術解説',
+    descriptionEN: 'Techniques',
+    r2File: 'EL_CAMINO_DEL_DRAGON.mp4',
   },
 ];

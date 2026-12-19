@@ -283,10 +283,12 @@ const blocks = [
     padding: 0 32px;
   }
 
+  /* 動画は中央に1列で並べる */
   .wv-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 48px 32px;
+    grid-template-columns: minmax(0, 900px);
+    justify-content: center;
+    gap: 64px;
   }
 
   .wv-item {
@@ -294,14 +296,6 @@ const blocks = [
     flex-direction: column;
     gap: 18px;
     scroll-margin-top: calc(var(--header-height) + 24px);
-  }
-
-  /* 1本だけのときは中央に大きく表示 */
-  .wv-item:only-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 100%;
-    max-width: 900px;
   }
 
   .wv-video-wrap {
@@ -361,7 +355,7 @@ const blocks = [
     .wv-lead { padding: 60px 20px; }
     .wv-videos { padding: 60px 0; }
     .wv-grid-wrap { padding: 0 16px; }
-    .wv-grid { grid-template-columns: 1fr; gap: 40px; }
+    .wv-grid { gap: 48px; }
     .wv-hero-title { letter-spacing: 4px; }
   }
 </style>
